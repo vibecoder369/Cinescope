@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0c10">
+    <meta name="description" content="A considered guide to films worth your time. Discover international cinema and Indian films with CineScope.">
+    <title>CineScope — A field guide to film</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="CineScope home">
+        <span class="brand-mark" aria-hidden="true">C.</span>
+        <span class="brand-name">CineScope</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#home">Discover</a>
+        <a class="nav-link" href="#films">Films</a>
+        <a class="nav-link" href="#india">Indian cinema</a>
+        <a class="nav-link" href="#watchlist">My watchlist <span class="watchlist-count" id="watchlist-count">0</span></a>
+        <button class="nav-link mobile-settings-link" type="button" data-action="settings">Data settings</button>
+      </nav>
+      <div class="header-tools">
+        <label class="search-field" for="search-input">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></svg>
+          <input id="search-input" type="search" placeholder="Find a film" autocomplete="off" aria-label="Search film title, year, genre, language, or country">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-button settings-button" type="button" data-action="settings" aria-label="Open TMDB settings" title="Data settings">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v2m0 13v2m8.5-8.5h-2m-13 0h-2m14.01-6.01-1.42 1.42M7.91 16.09l-1.42 1.42m11.02 0-1.42-1.42M7.91 7.91 6.49 6.49" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <button class="icon-button mobile-menu-button" type="button" data-action="menu" aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-art" id="hero-art" role="img" aria-label="Featured film backdrop"></div>
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div class="hero-topline"><span class="hero-rule"></span><span id="hero-kicker">CINESCOPE EDITION 01</span><span class="hero-mode" id="hero-mode">CURATED SELECTION</span></div>
+          <div class="hero-copy">
+            <p class="hero-eyebrow">THE FEATURE</p>
+            <h1 id="hero-title">A universe<br>of stories.</h1>
+            <div class="hero-meta" id="hero-meta"></div>
+            <p class="hero-description" id="hero-description">A thoughtful starting point for your next night with a film.</p>
+            <div class="hero-actions">
+              <button class="button button-light" type="button" data-action="hero-details">View details <span aria-hidden="true">↗</span></button>
+              <button class="button button-outline" id="hero-watchlist" type="button" data-action="hero-watchlist">Add to watchlist</button>
+            </div>
+          </div>
+          <div class="hero-foot">
+            <p>Discover. Explore. Experience cinema.</p>
+            <span id="hero-source">An editorial selection · Sample catalogue</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro-section content-width" aria-label="CineScope introduction">
+        <p class="section-index">A NOTE FROM THE EDITORS <span>01 — 06</span></p>
+        <div class="intro-grid">
+          <h2>More than what’s<br><em>on tonight.</em></h2>
+          <div class="intro-copy">
+            <p>CineScope is a field guide to films worth finding: familiar favorites, films from across the world, and stories that stay with you after the credits.</p>
+            <p>Every selection is editorial. Database ratings, when available, are shown separately and never stand in for a recommendation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelf-section content-width" id="weekly-section">
+        <div class="section-heading shelf-heading">
+          <div><p class="section-index" id="weekly-kicker">A FEW FILMS TO BEGIN WITH</p><h2 id="weekly-title">A good place to <em>start.</em></h2></div>
+          <div class="shelf-controls">
+            <div class="feed-select" role="group" aria-label="Live TMDB film list">
+              <button type="button" data-feed="trending" title="Requires a TMDB API key">This week</button>
+              <button type="button" data-feed="popular" title="Requires a TMDB API key">Popular</button>
+            </div>
+            <p class="section-deck" id="weekly-description">A considered selection from the CineScope sample catalogue.</p>
+            <button class="shelf-arrow" type="button" data-scroll="weekly-rail" aria-label="Scroll featured film selections"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="film-rail" id="weekly-rail" aria-label="Featured film selections"></div>
+      </section>
+
+      <section class="editorial-section content-width" id="start-here">
+        <div class="section-heading">
+          <div><p class="section-index">A GOOD PLACE TO BEGIN <span>02 — 06</span></p><h2>Start with a <em>feeling.</em></h2></div>
+          <p class="section-deck">Three distinct entry points into the CineScope catalogue, chosen for their craft and point of view.</p>
+          <p class="section-deck">A few different ways into the collection.</p>
+        </div>
+        <div class="editorial-grid" id="editorial-grid"></div>
+      </section>
+
+      <section class="shelf-section content-width" id="international">
+        <div class="section-heading shelf-heading">
+          <div><p class="section-index">FROM EVERYWHERE <span>03 — 06</span></p><h2>International <em>favourites.</em></h2></div>
+          <div class="shelf-controls"><p class="section-deck">Stories that travel beyond borders.</p><button class="shelf-arrow" type="button" data-scroll="international-rail" aria-label="Scroll international films"><span aria-hidden="true">→</span></button></div>
+        </div>
+        <div class="film-rail" id="international-rail" aria-label="International film selections"></div>
+      </section>
+
+      <section class="india-section" id="india">
+        <div class="content-width">
+          <div class="india-heading">
+            <div><p class="section-index">CINEMA FROM INDIA <span>04 — 06</span></p><h2>Many languages.<br><em>Many worlds.</em></h2></div>
+            <p>From Hindi and Tamil to Telugu, Malayalam and Kannada cinema: six distinct voices, selected for the way each sees the world.</p>
+          </div>
+          <div class="india-language-list" aria-label="Filter by Indian film language">
+            <button type="button" data-language="Hindi">Hindi</button>
+            <button type="button" data-language="Tamil">Tamil</button>
+            <button type="button" data-language="Telugu">Telugu</button>
+            <button type="button" data-language="Malayalam">Malayalam</button>
+            <button type="button" data-language="Kannada">Kannada</button>
+          </div>
+          <div class="film-rail india-rail" id="india-rail" aria-label="Indian cinema selections"></div>
+        </div>
+      </section>
+
+      <section class="quiet-section content-width" id="underseen">
+        <div class="quiet-intro">
+          <p class="section-index">A LITTLE LESS EXPECTED <span>05 — 06</span></p>
+          <h2>For the films<br>you <em>take home.</em></h2>
+          <p>Some stories ask for a second look. These selections reward a little patience, curiosity, or an open mind.</p>
+        </div>
+        <div class="quiet-rail" id="underseen-rail"></div>
+      </section>
+
+      <section class="genre-section content-width" id="genres">
+        <div class="section-heading">
+          <div><p class="section-index">FOLLOW A THREAD <span>06 — 06</span></p><h2>Choose your <em>mood.</em></h2></div>
+          <p class="section-deck">A genre can be a good place to start.</p>
+        </div>
+        <div class="genre-index">
+          <button type="button" data-genre="Drama"><span>01</span> Drama <span class="genre-arrow">↗</span></button>
+          <button type="button" data-genre="Thriller"><span>02</span> Thriller <span class="genre-arrow">↗</span></button>
+          <button type="button" data-genre="Science Fiction"><span>03</span> Science fiction <span class="genre-arrow">↗</span></button>
+          <button type="button" data-genre="Comedy"><span>04</span> Comedy <span class="genre-arrow">↗</span></button>
+          <button type="button" data-genre="Animation"><span>05</span> Animation <span class="genre-arrow">↗</span></button>
+          <button type="button" data-genre="Mystery"><span>06</span> Mystery <span class="genre-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="library-section content-width" id="films">
+        <div class="section-heading library-heading">
+          <div><p class="section-index">THE FILM INDEX <span>THE COLLECTION</span></p><h2>Browse the <em>collection.</em></h2></div>
+          <p class="library-mode" id="library-mode" aria-live="polite"></p>
+        </div>
+        <div class="library-toolbar">
+          <div class="filter-group">
+            <label for="region-filter">Origin</label>
+            <select id="region-filter"><option value="all">Everywhere</option><option value="international">International</option><option value="india">India</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="language-filter">Language</label>
+            <select id="language-filter">
+              <option value="all">All languages</option><option>English</option><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option>
+              <option>Korean</option><option>French</option><option>Spanish</option><option>Italian</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="genre-filter">Genre</label>
+            <select id="genre-filter">
+              <option value="all">All genres</option><option>Action</option><option>Adventure</option><option>Animation</option><option>Comedy</option><option>Crime</option><option>Drama</option><option>Family</option><option>Fantasy</option><option>History</option><option>Horror</option><option>Mystery</option><option>Romance</option><option>Science Fiction</option><option>Thriller</option>
+            </select>
+          </div>
+          <button class="clear-filters" type="button" data-action="clear-filters">Clear filters</button>
+        </div>
+        <p class="filter-summary" id="filter-summary" aria-live="polite"></p>
+        <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="section-index">NOTHING IN THIS FRAME</p><h3>No films match those filters.</h3>
+          <p>Try a different search, or clear the filters to see the full collection.</p>
+          <button class="button button-outline" type="button" data-action="clear-filters">Clear filters</button>
+        </div>
+      </section>
+
+      <section class="watchlist-section content-width" id="watchlist">
+        <div class="section-heading">
+          <div><p class="section-index">SAVED FOR ANOTHER NIGHT</p><h2>Your <em>watchlist.</em></h2></div>
+          <p class="section-deck">Kept on this device, just for you.</p>
+        </div>
+        <div class="movie-grid watchlist-grid" id="watchlist-grid"></div>
+        <p class="watchlist-empty" id="watchlist-empty">Your watchlist is empty. Save a film that catches your eye.</p>
+      </section>
+
+      <section class="trust-note">
+        <div class="content-width trust-inner">
+          <span class="trust-mark">C.</span>
+          <div><p class="section-index">A SMALL NOTE ON TRUST</p><p>Our selections are editorial, not a popularity contest. Sample mode uses a hand-curated catalogue; TMDB scores and live trends appear only when you connect your own API key. Missing details stay missing.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">C.</span><span class="brand-name">CineScope</span></a>
+      <p>Discover. Explore. Experience cinema.</p>
+      <p class="footer-credit">Movie data and artwork via TMDB.<br>This product is not endorsed or certified by TMDB.</p>
+    </footer>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close film details">×</button>
+      <div class="detail-cover" id="detail-cover"></div>
+      <div class="detail-layout">
+        <div class="detail-poster" id="detail-poster"></div>
+        <div class="detail-main">
+          <p class="detail-kicker">FILM NOTES</p>
+          <h2 id="detail-title"></h2>
+          <p class="detail-original" id="detail-original" hidden></p>
+          <div class="detail-facts" id="detail-facts"></div>
+          <p class="detail-genres" id="detail-genres"></p>
+          <p class="detail-overview" id="detail-overview"></p>
+          <p class="detail-score" id="detail-score" hidden></p>
+          <p class="detail-editorial" id="detail-editorial" hidden></p>
+          <dl class="detail-credits" id="detail-credits"></dl>
+          <div class="detail-actions">
+            <a class="button button-light" id="detail-trailer" href="#" target="_blank" rel="noopener noreferrer" hidden>Official trailer <span aria-hidden="true">↗</span></a>
+            <button class="button button-outline" id="detail-watchlist" type="button"></button>
+            <a class="detail-source" id="detail-source" href="#" target="_blank" rel="noopener noreferrer">TMDB record ↗</a>
+          </div>
+          <div class="similar-films" id="similar-films" hidden><h3>If this stayed with you</h3><div id="similar-list"></div></div>
+        </div>
+      </div>
+      <p class="detail-loading" id="detail-loading" hidden>Checking TMDB for verified details…</p>
+    </dialog>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close settings">×</button>
+      <p class="section-index">OPTIONAL LIVE DATA</p>
+      <h2 id="settings-title">Connect <em>TMDB.</em></h2>
+      <p>Sample mode works without an API key. Connect TMDB to see live weekly trends, database scores, and expanded movie details.</p>
+      <form id="settings-form">
+        <label for="api-key-input">TMDB API key (optional)</label>
+        <input id="api-key-input" type="password" autocomplete="off" placeholder="Paste your API key">
+        <small>Your key is stored in this browser and sent directly to TMDB. Avoid saving it on shared devices.</small>
+        <div class="settings-actions"><button class="button button-light" type="submit">Connect</button><button class="button button-outline" type="button" data-action="sample-mode">Use sample catalogue</button></div>
+      </form>
+      <p class="settings-credit">Movie metadata and artwork are provided by TMDB. This product is not endorsed or certified by TMDB.</p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
