@@ -133,16 +133,34 @@ function safeText(value) {
   return value == null ? "" : String(value).trim();
 }
 
+function getSearchableMovies() {
+  const movies = new Map(state.catalog);
+  [
+    ...state.movies,
+    ...state.trendingMovies,
+    ...state.shelves.international,
+    ...state.shelves.india,
+    ...state.shelves.underseen,
+    ...Object.values(state.watchlistMovies),
+  ].forEach((movie) => movies.set(String(movie.id), movie));
+  return [...movies.values()];
+}
+
+function movieMatchesSearch(movie, needle) {
+  const searchText = [
+    movie.title, movie.originalTitle, movie.year, movie.genres?.join(" "),
+    movie.releaseDate, movie.language, movie.countries?.join(" "), movie.overview,
+  ].join(" ").toLocaleLowerCase();
+  return searchText.includes(needle);
+}
+
 function getVisibleMovies(list = state.movies) {
   const { query, region, language, genre } = state.filters;
   const needle = query.trim().toLocaleLowerCase();
   const queryMatchedByTMDB = needle && state.searchResultsQuery === query.trim();
-  return list.filter((movie) => {
-    const searchText = [
-      movie.title, movie.originalTitle, movie.year, movie.genres?.join(" "),
-      movie.releaseDate, movie.language, movie.countries?.join(" "), movie.overview,
-    ].join(" ").toLocaleLowerCase();
-    return (!needle || queryMatchedByTMDB || searchText.includes(needle))
+  const searchableList = needle && !queryMatchedByTMDB ? getSearchableMovies() : list;
+  return searchableList.filter((movie) => {
+    return (!needle || queryMatchedByTMDB || movieMatchesSearch(movie, needle))
       && (region === "all" || (region === "india" ? movie.origin === "India" : movie.origin === "International"))
       && (language === "all" || movie.language === language)
       && (genre === "all" || movie.genres?.includes(genre));
@@ -263,7 +281,7 @@ function renderLibrary() {
     ui.libraryMode.textContent = state.listLabel;
   } else if (state.mode === "live") {
     ui.libraryMode.textContent = state.filters.query
-      ? "Live TMDB search results"
+      ? "TMDB and catalogue search results"
       : `Live TMDB ${state.feed === "popular" ? "popular" : "weekly"} list`;
   } else {
     ui.libraryMode.textContent = state.mode === "error" ? "Couldn't reach TMDB" : "Loading from TMDB…";
@@ -564,17 +582,25 @@ async function fetchMovies(query = "") {
       console.error("Unable to load TMDB genres:", genreError);
     }
     const liveMovies = (movieData.results || []).filter((movie) => movie.media_type !== "person").map(normalizeTMDBMovie);
-    state.movies = liveMovies;
+    const searchMovies = new Map(liveMovies.map((movie) => [String(movie.id), movie]));
+    if (query) {
+      const needle = query.trim().toLocaleLowerCase();
+      getSearchableMovies().filter((movie) => movieMatchesSearch(movie, needle))
+        .forEach((movie) => {
+          if (!searchMovies.has(String(movie.id))) searchMovies.set(String(movie.id), movie);
+        });
+    }
+    state.movies = [...searchMovies.values()];
     state.searchResultsQuery = query.trim();
-    registerMovies(liveMovies);
+    registerMovies(state.movies);
     state.listLabel = "";
     state.mode = "live";
     if (!query) {
-      state.trendingMovies = liveMovies;
+      state.trendingMovies = state.movies;
       state.trendingIsLive = true;
-      if (liveMovies.length) state.featuredMovie = liveMovies.find((movie) => movie.backdropPath) || liveMovies[0];
-    } else if (!state.trendingIsLive && liveMovies.length) {
-      state.featuredMovie = liveMovies[0];
+      if (state.movies.length) state.featuredMovie = state.movies.find((movie) => movie.backdropPath) || state.movies[0];
+    } else if (!state.trendingIsLive && state.movies.length) {
+      state.featuredMovie = state.movies[0];
     }
     render();
     if (genreError) showToast(`TMDB results loaded, but genre labels are unavailable: ${genreError.message}`);
@@ -773,6 +799,23 @@ document.querySelector("#settings-form").addEventListener("submit", async (event
   if (storageError) showToast(connected
     ? "TMDB is connected for this page, but your browser couldn't save the key."
     : "The key couldn't be saved and TMDB could not be reached. Check the key and network.");
+});
+
+document.querySelector("#search-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  clearTimeout(state.searchTimer);
+  state.requestId += 1;
+  state.searchResultsQuery = "";
+  const query = ui.query.value.trim();
+  setFilters({ query });
+  document.querySelector("#films").scrollIntoView({ behavior: "smooth" });
+  if (state.apiKey) {
+    state.searchKeyNoticeShown = false;
+    fetchMovies(query);
+  } else if (query && !state.searchKeyNoticeShown) {
+    state.searchKeyNoticeShown = true;
+    showToast("TMDB search is disabled. Choose Restore site key in Data settings to search live films.");
+  }
 });
 
 ui.query.addEventListener("input", () => {

@@ -43,6 +43,9 @@ img { display: block; max-width: 100%; }
 .search-field svg { width: 16px; height: 16px; flex: 0 0 auto; }
 .search-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: white; font-size: 11px; }
 .search-field input::placeholder { color: #898b93; }
+.search-submit { display: grid; width: 25px; height: 25px; flex: 0 0 auto; place-items: center; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #b6b7be; cursor: pointer; }
+.search-submit:hover, .search-submit:focus-visible { background: rgba(255,255,255,.09); color: white; outline: none; }
+.search-submit svg { width: 16px; height: 16px; }
 .search-field kbd { display: grid; width: 18px; height: 18px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.13); border-radius: 4px; color: #9c9da4; font: 10px var(--sans); }
 .icon-button { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #b6b7be; cursor: pointer; transition: background .18s, border-color .18s; }
 .icon-button:hover { border-color: var(--border); background: rgba(255,255,255,.06); }

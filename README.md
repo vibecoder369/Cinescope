@@ -25,7 +25,7 @@ In the repository's **Settings → Pages**, select the `main` branch and `/ (roo
 ## Manual testing checklist
 
 - Open `index.html` and confirm live TMDB data loads; choose **Use sample catalogue** and verify the hand-curated catalogue appears without live scores.
-- Search by title, original title, year, language, and country.
+- Search by title, original title, year, language, and country; submit with the search button or Enter to bring matching TMDB and cached-film results into view.
 - Combine filters (for example **India + Tamil + Action**) and use **Clear filters**.
 - Open a film's details; confirm missing fields stay hidden and its TMDB source link works.
 - Add and remove films from the watchlist, then reload to verify it persists.

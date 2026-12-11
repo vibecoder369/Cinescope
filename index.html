@@ -26,11 +26,13 @@
         <button class="nav-link mobile-settings-link" type="button" data-action="settings">Data settings</button>
       </nav>
       <div class="header-tools">
-        <label class="search-field" for="search-input">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></svg>
+        <form class="search-field" id="search-form" role="search">
           <input id="search-input" type="search" placeholder="Find a film" autocomplete="off" aria-label="Search film title, year, genre, language, or country">
+          <button class="search-submit" type="submit" aria-label="Search films" title="Search films">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></svg>
+          </button>
           <kbd>/</kbd>
-        </label>
+        </form>
         <button class="icon-button settings-button" type="button" data-action="settings" aria-label="Open TMDB settings" title="Data settings">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v2m0 13v2m8.5-8.5h-2m-13 0h-2m14.01-6.01-1.42 1.42M7.91 16.09l-1.42 1.42m11.02 0-1.42-1.42M7.91 7.91 6.49 6.49" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
         </button>
