@@ -193,7 +193,7 @@
       <section class="trust-note">
         <div class="content-width trust-inner">
           <span class="trust-mark">C.</span>
-          <div><p class="section-index">A SMALL NOTE ON TRUST</p><p>Our selections are editorial, not a popularity contest. Sample mode uses a hand-curated catalogue; TMDB scores and live trends appear only when you connect your own API key. Missing details stay missing.</p></div>
+          <div><p class="section-index">A SMALL NOTE ON TRUST</p><p>Our selections are editorial, not a popularity contest. Sample mode uses a hand-curated catalogue; TMDB scores and live trends are supplied by TMDB and can be disabled in Data settings. Missing details stay missing.</p></div>
         </div>
       </section>
     </main>
@@ -234,12 +234,12 @@
       <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close settings">×</button>
       <p class="section-index">OPTIONAL LIVE DATA</p>
       <h2 id="settings-title">Connect <em>TMDB.</em></h2>
-      <p>Sample mode works without an API key. Connect TMDB to see live weekly trends, database scores, and expanded movie details.</p>
+      <p>A site-wide TMDB key enables live data for visitors and is visible in this static site's source. Connect your own key to save it in this browser, or use sample mode to disable live data here.</p>
       <form id="settings-form">
         <label for="api-key-input">TMDB API key (optional)</label>
         <input id="api-key-input" type="password" autocomplete="off" placeholder="Paste your API key">
-        <small>Your key is stored in this browser and sent directly to TMDB. Avoid saving it on shared devices.</small>
-        <div class="settings-actions"><button class="button button-light" type="submit">Connect</button><button class="button button-outline" type="button" data-action="sample-mode">Use sample catalogue</button></div>
+        <small>Your personal key is saved in this browser and sent directly to TMDB. Local storage is not encrypted; avoid saving it on shared devices.</small>
+        <div class="settings-actions"><button class="button button-light" type="submit">Connect</button><button class="button button-outline" type="button" data-action="sample-mode">Use sample catalogue</button><button class="button button-outline" type="button" data-action="site-key">Restore site key</button></div>
       </form>
       <p class="settings-credit">Movie metadata and artwork are provided by TMDB. This product is not endorsed or certified by TMDB.</p>
     </dialog>
