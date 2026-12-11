@@ -33,6 +33,7 @@ const state = {
   mode: "loading",
   feed: "trending",
   trendingIsLive: false,
+  searchResultsQuery: "",
   filters: { query: "", region: "all", language: "all", genre: "all" },
   watchlist: loadStoredArray(STORAGE_KEYS.watchlist),
   watchlistMovies: loadStoredObject(STORAGE_KEYS.watchlistMovies),
@@ -41,6 +42,7 @@ const state = {
     : loadStoredValue(STORAGE_KEYS.apiKey) || TMDB_API_KEY,
   genreMap: new Map(),
   searchTimer: 0,
+  searchKeyNoticeShown: false,
   requestId: 0,
   activeDetail: null,
 };
@@ -134,12 +136,13 @@ function safeText(value) {
 function getVisibleMovies(list = state.movies) {
   const { query, region, language, genre } = state.filters;
   const needle = query.trim().toLocaleLowerCase();
+  const queryMatchedByTMDB = needle && state.searchResultsQuery === query.trim();
   return list.filter((movie) => {
     const searchText = [
       movie.title, movie.originalTitle, movie.year, movie.genres?.join(" "),
       movie.releaseDate, movie.language, movie.countries?.join(" "), movie.overview,
     ].join(" ").toLocaleLowerCase();
-    return (!needle || searchText.includes(needle))
+    return (!needle || queryMatchedByTMDB || searchText.includes(needle))
       && (region === "all" || (region === "india" ? movie.origin === "India" : movie.origin === "International"))
       && (language === "all" || movie.language === language)
       && (genre === "all" || movie.genres?.includes(genre));
@@ -537,17 +540,32 @@ async function fetchMovies(query = "") {
   url.searchParams.set("api_key", state.apiKey);
   if (query) url.searchParams.set("query", query);
   try {
-    const [movieResponse, genreResponse] = await Promise.all([
+    const genreRequest = state.genreMap.size
+      ? Promise.resolve(null)
+      : fetch(`https://api.themoviedb.org/3/genre/movie/list?api_key=${encodeURIComponent(state.apiKey)}`)
+        .then(async (response) => {
+          if (!response.ok) throw new Error(`TMDB genre request failed (${response.status}).`);
+          return response.json();
+        });
+    const [movieResult, genreResult] = await Promise.allSettled([
       fetch(url),
-      fetch(`https://api.themoviedb.org/3/genre/movie/list?api_key=${encodeURIComponent(state.apiKey)}`),
+      genreRequest,
     ]);
+    if (movieResult.status === "rejected") throw movieResult.reason;
+    const movieResponse = movieResult.value;
     if (!movieResponse.ok) throw new Error(`TMDB request failed (${movieResponse.status}). Check the API key and network connection.`);
-    if (!genreResponse.ok) throw new Error(`TMDB genre request failed (${genreResponse.status}).`);
-    const [movieData, genreData] = await Promise.all([movieResponse.json(), genreResponse.json()]);
+    const movieData = await movieResponse.json();
     if (requestId !== state.requestId) return;
-    state.genreMap = new Map((genreData.genres || []).map((genre) => [genre.id, genre.name]));
+    let genreError = null;
+    if (genreResult.status === "fulfilled" && genreResult.value) {
+      state.genreMap = new Map((genreResult.value.genres || []).map((genre) => [genre.id, genre.name]));
+    } else if (genreResult.status === "rejected") {
+      genreError = genreResult.reason;
+      console.error("Unable to load TMDB genres:", genreError);
+    }
     const liveMovies = (movieData.results || []).filter((movie) => movie.media_type !== "person").map(normalizeTMDBMovie);
     state.movies = liveMovies;
+    state.searchResultsQuery = query.trim();
     registerMovies(liveMovies);
     state.listLabel = "";
     state.mode = "live";
@@ -559,6 +577,7 @@ async function fetchMovies(query = "") {
       state.featuredMovie = liveMovies[0];
     }
     render();
+    if (genreError) showToast(`TMDB results loaded, but genre labels are unavailable: ${genreError.message}`);
     if (!query && !state.shelvesLoaded) loadShelves();
     return true;
   } catch (error) {
@@ -761,8 +780,15 @@ ui.query.addEventListener("input", () => {
   setFilters({ query });
   state.requestId += 1;
   clearTimeout(state.searchTimer);
+  state.searchResultsQuery = "";
   if (state.apiKey) {
+    state.searchKeyNoticeShown = false;
     state.searchTimer = setTimeout(() => fetchMovies(query.trim()), query.trim() ? 350 : 0);
+  } else if (query.trim() && !state.searchKeyNoticeShown) {
+    state.searchKeyNoticeShown = true;
+    showToast("TMDB search is disabled. Choose Restore site key in Data settings to search live films.");
+  } else if (!query.trim()) {
+    state.searchKeyNoticeShown = false;
   }
 });
 
